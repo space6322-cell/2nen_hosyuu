@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共通テスト 情報I 第2問B 動的解説（問2・問3・問4）</title>
+<style>
+  html,body{height:100%;margin:0;}
+  body{display:flex;flex-direction:column;
+       font-family:"Yu Gothic","Hiragino Sans","Meiryo",sans-serif;background:#eef1f6;color:#222;}
+  header{background:#1f2b45;color:#fff;padding:10px 16px 0;flex:0 0 auto;}
+  header h1{font-size:17px;margin:0 0 8px;font-weight:700;}
+  nav{display:flex;gap:6px;}
+  nav button{font-size:15px;font-weight:700;padding:9px 18px;border:none;cursor:pointer;
+             background:#33436a;color:#cfd8ea;border-radius:8px 8px 0 0;}
+  nav button.active{background:#f6f7fb;color:#1f2b45;}
+  nav button:hover{filter:brightness(1.08);}
+  .stage{flex:1 1 auto;position:relative;background:#f6f7fb;}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6f7fb;}
+  iframe[hidden]{display:none;}
+</style>
+</head>
+<body>
+<header>
+  <h1>共通テスト 情報I 第2問B　動的解説</h1>
+  <nav>
+    <button data-tab="q2" class="active">問2　画像のビット演算</button>
+    <button data-tab="q3">問3　ヒストグラム</button>
+    <button data-tab="q4">問4　合成の手順</button>
+  </nav>
+</header>
+<div class="stage">
+  <iframe id="q2" src="q2.html"></iframe>
+  <iframe id="q3" data-src="q3.html" hidden></iframe>
+  <iframe id="q4" data-src="q4.html" hidden></iframe>
+</div>
+<script>
+  const buttons = document.querySelectorAll('nav button');
+  const frames = {q2:document.getElementById('q2'), q3:document.getElementById('q3'), q4:document.getElementById('q4')};
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    buttons.forEach(b => b.classList.toggle('active', b === btn));
+    for (const key in frames) {
+      const f = frames[key];
+      if (key === tab) {
+        if (!f.src && f.dataset.src) f.src = f.dataset.src; // 初回だけ読み込む
+        f.hidden = false;
+      } else {
+        f.hidden = true;
+      }
+    }
+  }));
+</script>
+</body>
+</html>
